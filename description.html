@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About Volta Engineering Designs (VED) Private Limited</title>
+  <style>
+    body {
+      background: #000;
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 80px 40px;
+      color: #FFD700;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at center, rgba(255, 215, 0, 0.05) 0%, transparent 80%);
+      animation: pulse 5s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.3; }
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 32px;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: fadeSlide 1s forwards;
+    }
+
+    p, ul {
+      max-width: 800px;
+      margin: 0 auto 20px auto;
+      font-size: 18px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeSlide 1s forwards;
+      animation-delay: 0.4s;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    @keyframes fadeSlide {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn {
+      display: block;
+      width: 260px;
+      text-align: center;
+      background: #FFD700;
+      color: #000;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 50px;
+      font-weight: bold;
+      margin: 50px auto;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+      opacity: 0;
+      animation: fadeSlide 1s forwards;
+      animation-delay: 0.8s;
+    }
+
+    .btn:hover {
+      background: #e6c200;
+      color: #fff;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 25px rgba(255, 215, 0, 0.6);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: #FFD700;
+      margin-top: 60px;
+      border-top: 1px solid #444;
+      padding-top: 20px;
+      opacity: 0;
+      animation: fadeSlide 1s forwards;
+      animation-delay: 1.2s;
+    }
+
+    footer a {
+      color: #FFD700;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Volta Engineering Designs (VED) Private Limited</h1>
+
+  <p>Volta Engineering Designs Pvt. Ltd. is a PRASADITYA Group Company. Prasaditya Group is a conglomerate of 44 engineering & manufacturing companies with a presence in more than 12 countries. The group is diversified across core sectors like Cement, Material Handling, Railways, Steel, Power, Paper, Chemicals, Mining, Nuclear Power Project, Automobile, Software Development, Plant Engineering and Designs.</p>
+
+  <p>Volta Engineering Designs Pvt. Ltd. was established in the year 2021 and has its corporate office in Kondapur, Hyderabad, with manufacturing units in Pashamylaram, Dist. Sanga Reddy, near Hyderabad (Telangana State).</p>
+
+  <p>VED is ISO 9001:2015, ISO 3834-2 & EN 15085-2 certified. Our units are equipped for thin-walled fabrication, modular fabrication, and heavy fabrication/machine building activities. They are backed by modern infrastructure, certified & audited quality processes, and qualified welding procedures to handle fabrication of exotic materials and stringent manufacturing tolerances.</p>
+
+  <p><strong>We have the capacity to deliver the following:</strong></p>
+  <ul>
+    <li>Nuclear Power Plant Equipment and Projects</li>
+    <li>Process Equipment</li>
+    <li>Cement Plant Equipment & Machinery including spares</li>
+    <li>Parts of Rolling Stock for Indian Railways</li>
+    <li>Bulk Material Handling Equipment & Systems for Power Plants, Mines, Cement & Port Handling</li>
+    <li>Crushing & Screening Equipment</li>
+    <li>Stock Yard Equipment</li>
+    <li>Long Distance Belt Conveyor & Pipe Conveyor</li>
+  </ul>
+
+  <a href="reports.html" class="btn">View Reports</a>
+
+  <footer>
+    📧 Email: <a href="mailto:info@voltaengg.com">info@voltaengg.com</a> | 🌐 Visit us: <a href="http://www.voltaengg.com" target="_blank">www.voltaengg.com</a>
+  </footer>
+
+</body>
+</html>

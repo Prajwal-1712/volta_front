@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hydrostatic Test Report</title>
+  <script src="common.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f8f9fa;
+    }
+
+    .company-header {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .report-title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      margin-bottom: 20px;
+    }
+
+    td, th {
+      border: 1px solid #000;
+      padding: 8px 10px;
+      vertical-align: top;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 6px;
+      box-sizing: border-box;
+      background: #fff9c4;
+      border: 1px solid #ccc;
+    }
+
+    th {
+      background: #007BFF;
+      color: #fff;
+    }
+
+    .section-heading {
+      background: #e9ecef;
+      font-weight: bold;
+    }
+
+    .button {
+      display: inline-block;
+      background: #007BFF;
+      color: #fff;
+      padding: 10px 18px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s ease;
+    }
+
+    .button:hover {
+      background: #0056b3;
+    }
+
+    .footer {
+      margin-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-item {
+      width: 45%;
+    }
+
+    .footer-item label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .footer {
+        flex-direction: column;
+      }
+
+      .footer-item {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="company-header">Volta Designs Engineering (VED) Private Limited</div>
+  <div class="report-title">HYDROSTATIC TEST REPORT</div>
+
+  <form>
+
+    <!-- Header Info -->
+    <table>
+      <tr>
+        <td>Client:</td>
+        <td><input type="text" name="client" /></td>
+        <td>Test Date:</td>
+        <td><input type="date" name="test_date" /></td>
+      </tr>
+      <tr>
+        <td>P.O. No.:</td>
+        <td><input type="text" name="po_no" /></td>
+        <td>Equipment Tag No.:</td>
+        <td><input type="text" name="tag_no" /></td>
+      </tr>
+      <tr>
+        <td>Drawing No.:</td>
+        <td><input type="text" name="drawing_no" /></td>
+        <td>Inspection Agency:</td>
+        <td><input type="text" name="inspection_agency" /></td>
+      </tr>
+      <tr>
+        <td>QAP:</td>
+        <td><input type="text" name="qap" /></td>
+        <td>QA Reference No.:</td>
+        <td><input type="text" name="qa_ref" /></td>
+      </tr>
+      <tr>
+        <td>QAP Clause No:</td>
+        <td><input type="text" name="qap_clause" /></td>
+        <td>Report No.:</td>
+        <td><input type="text" name="report_no" /></td>
+      </tr>
+      <tr>
+        <td>Date:</td>
+        <td><input type="date" name="date" /></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </table>
+
+    <!-- Details of Inspection -->
+    <table>
+      <tr class="section-heading">
+        <td colspan="2">Details of Inspection</td>
+      </tr>
+      <tr><td>1) Test Description:</td><td><input type="text" name="test_description" /></td></tr>
+      <tr><td>2) Procedure No:</td><td><input type="text" name="procedure_no" /></td></tr>
+      <tr><td>3) Test Pressure (Required):</td><td><input type="text" name="test_pressure_req" /></td></tr>
+      <tr><td>4) Actual Test Pressure:</td><td><input type="text" name="actual_test_pressure" /></td></tr>
+      <tr><td>5) Design Pressure:</td><td><input type="text" name="design_pressure" /></td></tr>
+      <tr><td>6) Test Position:</td><td><input type="text" name="test_position" /></td></tr>
+      <tr><td>7) Test Water:</td><td><input type="text" name="test_water" /></td></tr>
+      <tr><td>8) Chloride Content:</td><td><input type="text" name="chloride_content" /></td></tr>
+      <tr><td>9) Test Pressure Holding Duration:</td><td><input type="text" name="pressure_duration" /></td></tr>
+      <tr><td>10) Test Temperature:</td><td><input type="text" name="test_temperature" /></td></tr>
+    </table>
+
+    <!-- Pressure Gauge Details -->
+    <table>
+      <tr class="section-heading">
+        <td colspan="4">11) Pressure Gauge Details</td>
+      </tr>
+      <tr>
+        <th>Identification No.</th>
+        <th>Range</th>
+        <th>Calibration Date</th>
+        <th>Calibration Due Date</th>
+      </tr>
+      <tr>
+        <td><input type="text" name="gauge_id" /></td>
+        <td><input type="text" name="gauge_range" /></td>
+        <td><input type="date" name="calibration_date" /></td>
+        <td><input type="date" name="calibration_due" /></td>
+      </tr>
+    </table>
+
+    <!-- Observation & Result -->
+    <table>
+      <tr class="section-heading">
+        <td colspan="2">12) Observation</td>
+      </tr>
+      <tr>
+        <td>Drop in Pressure:</td>
+        <td><input type="text" name="drop_pressure" /></td>
+      </tr>
+      <tr>
+        <td>Leakage:</td>
+        <td><input type="text" name="leakage" /></td>
+      </tr>
+      <tr class="section-heading">
+        <td colspan="2">13) Result</td>
+      </tr>
+      <tr>
+        <td colspan="2"><textarea name="test_result" rows="4"></textarea></td>
+      </tr>
+    </table>
+
+    <!-- Buttons -->
+  <button class="btn" type="button" onclick="addRow()">➕ Add Row</button>
+  <button class="btn" type="button" id="btnSave">✅ Save to Server</button>
+  <button class="btn" type="button" onclick="window.print()">🖨️ Print / Save</button>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-item">
+        <label>Inspection By</label>
+        <input type="text" name="inspection_by" placeholder="Signature / Stamp" />
+        <input type="text" name="inspection_name" placeholder="Name" />
+        <input type="date" name="inspection_date" />
+      </div>
+      <div class="footer-item">
+        <label>Witnessed By</label>
+        <input type="text" name="witness_by" placeholder="Signature / Stamp" />
+        <input type="text" name="witness_name" placeholder="Name" />
+        <input type="date" name="witness_date" />
+      </div>
+    </div>
+
+    <p style="text-align:right; margin-top:40px;">Page 1 of 1</p>
+
+  </form>
+
+</body>
+</html>

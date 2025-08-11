@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RF PAD PNEUMATIC TEST REPORT</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f8f9fa;
+    }
+
+    .company-header {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .report-title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      margin-bottom: 20px;
+    }
+
+    td, th {
+      border: 1px solid #000;
+      padding: 8px;
+    }
+
+    .header-table td {
+      width: 25%;
+    }
+
+    th {
+      background: #007BFF;
+      color: #fff;
+    }
+
+    .footer {
+      margin-top: 40px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .footer .footer-item {
+      width: 30%;
+      text-align: center;
+    }
+
+    .footer .footer-item label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .footer .footer-item div {
+      border-top: 1px solid #000;
+      padding-top: 5px;
+      min-height: 24px;
+      cursor: text;
+      transition: background 0.2s ease;
+    }
+
+    .footer .footer-item div:hover {
+      background: #e2e6ea;
+    }
+
+    .footer .footer-item div:empty:before {
+      content: "Click to edit";
+      color: #aaa;
+      font-style: italic;
+    }
+
+    .button {
+      display: inline-block;
+      background: #007BFF;
+      color: #fff;
+      padding: 10px 18px;
+      margin: 5px 5px 20px 0;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s ease;
+    }
+
+    .button:hover {
+      background: #0056b3;
+    }
+
+    @media (max-width: 768px) {
+      .footer {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .footer .footer-item {
+        width: 100%;
+      }
+
+      .header-table td {
+        display: block;
+        width: 100%;
+      }
+
+      table, td, th {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="company-header">VOLTA DESIGN AND ENGINEERING PVT LTD</div>
+
+  <div class="report-title">RF PAD PNEUMATIC TEST REPORT</div>
+
+  <!-- Header Info -->
+  <table class="header-table">
+    <tr>
+      <td contenteditable="true">Client:</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true">QA Reference No:</td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td contenteditable="true">PO Ref:</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true">Project:</td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td contenteditable="true">QAP:</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true">QAP Stage No:</td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td contenteditable="true">Drawing No.:</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true">Job No:</td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td contenteditable="true">Description:</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true">Inspection Stage:</td>
+      <td contenteditable="true"></td>
+    </tr>
+  </table>
+
+  <!-- Test Details Table -->
+  <table id="test-table">
+    <tr>
+      <th>SR. NO.</th>
+      <th>Description</th>
+      <th>Details</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Test Pressure</td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Test Temperature</td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Medium</td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Duration</td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Result</td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td colspan="3"><strong>Pressure Gauge used:</strong></td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Pressure Gauge Range</td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Identification</td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>Calibration Cert. No.</td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>Due Date</td>
+      <td contenteditable="true"></td>
+    </tr>
+  </table>
+
+  <!-- Action Buttons -->
+  <button class="button" onclick="addRow()">Add Row</button>
+  <button class="button" onclick="window.print()">Print / Save PDF</button>
+
+  <!-- Footer with Clear Editable Prompts -->
+  <div class="footer">
+    <div class="footer-item">
+      <label>Prepared By</label>
+      <div contenteditable="true"></div>
+    </div>
+    <div class="footer-item">
+      <label>Checked By</label>
+      <div contenteditable="true"></div>
+    </div>
+    <div class="footer-item">
+      <label>NPCIL</label>
+      <div contenteditable="true"></div>
+    </div>
+  </div>
+
+  <script>
+    function addRow() {
+      const table = document.getElementById('test-table');
+      const rowCount = table.rows.length;
+      const row = table.insertRow(-1);
+      const cell1 = row.insertCell(0);
+      const cell2 = row.insertCell(1);
+      const cell3 = row.insertCell(2);
+
+      cell1.textContent = rowCount;
+      cell2.contentEditable = "true";
+      cell2.textContent = "";
+      cell3.contentEditable = "true";
+      cell3.textContent = "";
+    }
+  </script>
+
+</body>
+</html>
+
+surface-preparation-painting.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Surface Preparation and Painting Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f8f9fa;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      font-size: 22px;
+      margin: 0;
+    }
+
+    .header h2 {
+      font-size: 18px;
+      margin: 5px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      margin-bottom: 20px;
+    }
+
+    td, th {
+      border: 1px solid #000;
+      padding: 8px;
+      text-align: center;
+    }
+
+    td[contenteditable="true"] {
+      background: #fdfdfd;
+      cursor: text;
+      transition: background 0.2s ease;
+    }
+
+    td[contenteditable="true"]:hover {
+      background: #e0f7ff;
+    }
+
+    td[contenteditable="true"]:empty:before {
+      content: "Click to edit";
+      color: #999;
+      font-style: italic;
+    }
+
+    th {
+      background: #007BFF;
+      color: #fff;
+    }
+
+    .section-heading {
+      background: #e2e3e5;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+    }
+
+    .footer div {
+      width: 30%;
+      text-align: center;
+    }
+
+    .footer div label {
+      font-weight: bold;
+    }
+
+    .footer div div {
+      border-top: 1px solid #000;
+      padding-top: 5px;
+      min-height: 24px;
+      cursor: text;
+    }
+
+    .footer div div:empty:before {
+      content: "Click to edit";
+      color: #999;
+      font-style: italic;
+    }
+
+    .buttons {
+      margin: 20px 0;
+    }
+
+    .button {
+      background: #007BFF;
+      color: #fff;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      text-decoration: none;
+      margin-right: 10px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .button:hover {
+      background: #0056b3;
+    }
+
+    @media (max-width: 768px) {
+      .footer {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .footer div {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>VOLTA DESIGN AND ENGINEERING PVT LTD</h1>
+    <h2>SURFACE PREPARATION AND PAINTING REPORT</h2>
+  </div>
+
+  <table>
+    <tr>
+      <td contenteditable="true">NAME OF THE PROJECT:</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true">FORMAT NO. : VGS-QA-FT-05; REV:00</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">NAME OF THE CLIENT:</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true">Report No:</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">QA REF:</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true">Date of Inspection:</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">QAP NO:</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true">QAP STAGE:</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">EQUIPMENT NO:</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true">IDENTIFICATION:</td>
+    </tr>
+  </table>
+
+  <table>
+    <tr class="section-heading">
+      <td>Painting Stage</td>
+      <td>Material Brand</td>
+      <td>Manufacturer</td>
+      <td>Batch No.</td>
+      <td>Shelf life upto</td>
+      <td>Shade/colour</td>
+      <td>Application</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">Primer</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td contenteditable="true">Intermediate</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td contenteditable="true">Final Coat</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+    </tr>
+  </table>
+
+  <table>
+    <tr class="section-heading">
+      <td colspan="3">Weather Record</td>
+    </tr>
+    <tr>
+      <td>DATE</td>
+      <td>Surface Temperature (°C)</td>
+      <td>Ambient Temperature (°C)</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">1st Coat</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td contenteditable="true">2nd Coat</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+    </tr>
+    <tr>
+      <td contenteditable="true">3rd Coat</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+    </tr>
+  </table>
+
+  <table id="surfaceTable">
+    <tr class="section-heading">
+      <th>SR NO.</th>
+      <th>ASSEMBLY DRAWING NO. / PART DRAWING NO. (Description)</th>
+      <th>PRIMER COAT DATE</th>
+      <th>PRIMER DRY FILM THICKNESS(DFT)</th>
+      <th>AVG. PRIMER COAT (min.µ)</th>
+      <th>INTERMEDIATE COAT DATE</th>
+      <th>INTERMEDIATE DRY FILM THICKNESS(DFT)</th>
+      <th>AVG. INTERMEDIATE COAT (min.µ)</th>
+      <th>FINAL COAT DATE</th>
+      <th>FINAL DRY FILM THICKNESS(DFT)</th>
+      <th>AVG FINAL COAT (µ)</th>
+      <th>REMARK</th>
+    </tr>
+    <tr>
+      <td contenteditable="true">1</td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+      <td contenteditable="true"></td>
+    </tr>
+  </table>
+
+  <div class="buttons">
+    <button class="button" onclick="addRow()">Add Row</button>
+    <button class="button" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="footer">
+    <div>
+      <label>VGS (PREPARED)</label><br>
+      <div contenteditable="true"></div>
+      <label>NAME</label><br>
+      <div contenteditable="true"></div>
+      <label>DATE</label><br>
+      <div contenteditable="true"></div>
+    </div>
+    <div>
+      <label>VGS (REVIEWED)</label><br>
+      <div contenteditable="true"></div>
+      <label>NAME</label><br>
+      <div contenteditable="true"></div>
+      <label>DATE</label><br>
+      <div contenteditable="true"></div>
+    </div>
+    <div>
+      <label>NPCIL / AI</label><br>
+      <div contenteditable="true"></div>
+      <label>NAME</label><br>
+      <div contenteditable="true"></div>
+      <label>DATE</label><br>
+      <div contenteditable="true"></div>
+    </div>
+  </div>
+
+  <script>
+    function addRow() {
+      const table = document.getElementById('surfaceTable');
+      const rowCount = table.rows.length;
+      const row = table.insertRow(rowCount);
+      for (let i = 0; i < 12; i++) {
+        const cell = row.insertCell(i);
+        cell.contentEditable = "true";
+        if (i === 0) {
+          cell.textContent = rowCount;
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
+
+/* ========= Base Layout ========= */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 40px 20px;
+  color: #fff;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+h1, h2, h3 {
+  color: #FFD700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+}
+
+p, li {
+  color: #eee;
+}
+
+a {
+  color: #FFD700;
+  text-decoration: underline;
+}
+
+a:hover {
+  opacity: 0.85;
+}
+
+/* ========= Buttons ========= */
+.button-link, .btn, .back-link {
+  display: inline-block;
+  background: linear-gradient(90deg, #FFD700, #FFC107);
+  color: #000;
+  padding: 12px 24px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.button-link:hover, .btn:hover, .back-link:hover {
+  background: linear-gradient(90deg, #FFC107, #FFD700);
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+/* ========= Header & Footer ========= */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header img {
+  max-width: 120px;
+  height: auto;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 5px rgba(0,0,0,0.4));
+}
+
+footer {
+  text-align: center;
+  margin-top: 60px;
+  padding-top: 20px;
+  font-size: 14px;
+  color: #ddd;
+  border-top: 1px solid rgba(255,255,255,0.3);
+}
+
+/* ========= Search Bar ========= */
+#search-container {
+  position: sticky;
+  top: 0;
+  padding: 15px 0;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px);
+}
+
+#search-bar {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto 30px auto;
+  padding: 14px 18px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: box-shadow 0.3s ease;
+}
+
+#search-bar:focus {
+  outline: none;
+  box-shadow: 0 4px 12px rgba(255,215,0,0.6);
+}
+
+/* ========= Report Cards ========= */
+ol {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-left: 0;
+  list-style: none;
+}
+
+li {
+  background: rgba(255, 255, 255, 0.1);
+  margin-bottom: 20px;
+  padding: 20px 30px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(5px);
+}
+
+li:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.report-title {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.report-title span {
+  margin-right: 12px;
+  font-size: 22px;
+}
+
+/* ========= Responsive ========= */
+@media (max-width: 600px) {
+  li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .button-link {
+    margin-top: 10px;
+  }
+}
+
+/* === Base === */
+body {
+  background: #000;
+  color: #FFD700; /* Golden text */
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 60px 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle at center, rgba(255, 215, 0, 0.05) 0%, transparent 80%);
+  animation: pulse 5s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.3; }
+}
+
+h1, h2, h3 {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 30px 0;
+}
+
+h1 {
+  font-size: 36px;
+}
+
+h2 {
+  font-size: 28px;
+}
+
+p {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+a {
+  color: #FFD700;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* === Buttons === */
+.button-link {
+  display: inline-block;
+  background: #FFD700;
+  color: #000;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.button-link:hover {
+  background: #e6c200;
+  color: #fff;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 15px rgba(255,215,0,0.4);
+}
+
+/* === Search Bar === */
+#search-bar {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto 30px auto;
+  padding: 14px 18px;
+  font-size: 16px;
+  border: 2px solid #FFD700;
+  border-radius: 30px;
+  background: transparent;
+  color: #FFD700;
+  box-shadow: 0 2px 6px rgba(255,215,0,0.1);
+}
+
+#search-bar:focus {
+  outline: none;
+  box-shadow: 0 4px 12px rgba(255,215,0,0.3);
+}
+
+/* === Report List === */
+ol {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  background: rgba(255, 215, 0, 0.05);
+  margin-bottom: 20px;
+  padding: 20px 30px;
+  border-radius: 10px;
+  border: 1px solid #FFD700;
+  box-shadow: 0 2px 8px rgba(255,215,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(255,215,0,0.2);
+}
+
+.report-title {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.report-title span {
+  margin-right: 12px;
+  font-size: 22px;
+}
+
+.back-link {
+  display: block;
+  max-width: 260px;
+  margin: 50px auto 0 auto;
+  text-align: center;
+  background: #FFD700;
+  color: #000;
+}
+
+.back-link:hover {
+  background: #e6c200;
+  color: #fff;
+}
+
+/* === Footer === */
+footer {
+  text-align: center;
+  margin-top: 60px;
+  padding-top: 20px;
+  font-size: 14px;
+  color: #FFD700;
+  border-top: 1px solid #444;
+}
+
+/* === Animations === */
+.fade-in {
+  opacity: 0;
+  animation: fadeSlide 1s forwards;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .button-link {
+    margin-top: 10px;
+  }
+}

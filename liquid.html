@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Liquid Penetrant / Examination Report</title>
+  <script src="common.js"></script>
+  <style>
+    :root {
+      --primary: #007BFF;
+      --light-bg: #f8f9fa;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 40px;
+      background: var(--light-bg);
+      color: #333;
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      color: var(--primary);
+      font-size: 22px;
+    }
+
+    h2 {
+      font-size: 18px;
+      color: #222;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      background: #fff;
+    }
+
+    th, td {
+      border: 1px solid #000;
+      padding: 8px;
+      font-size: 14px;
+      vertical-align: top;
+      text-align: center;
+    }
+
+    input, textarea {
+      width: 98%;
+      padding: 4px;
+      font-size: 14px;
+      border: none;
+      background: #fffde7;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 20px;
+      margin: 10px 5px 30px 0;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    h3 {
+      margin-top: 30px;
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+
+    @media print {
+      input, textarea {
+        border: none !important;
+        background: none !important;
+      }
+
+      .btn, button {
+        display: none !important;
+      }
+
+      body {
+        margin: 10px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        margin: 20px;
+      }
+
+      table, th, td {
+        font-size: 13px;
+      }
+
+      .btn {
+        font-size: 13px;
+        padding: 8px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Volta Designs Engineering (VED) Private Limited</h1>
+  <h2>Liquid Penetrant / Examination Report</h2>
+
+  <!-- Header Information -->
+  <table>
+    <tr>
+      <td>Report No.</td><td><input type="text" placeholder="Report No."></td>
+      <td>Report Date</td><td><input type="text" placeholder="DD/MM/YYYY"></td>
+    </tr>
+    <tr>
+      <td>NPCIL Procedure Document No.</td><td><input type="text" placeholder="Document No."></td>
+      <td>Date of Examination</td><td><input type="text" placeholder="DD/MM/YYYY"></td>
+    </tr>
+    <tr>
+      <td>Customer</td><td><input type="text" placeholder="NPCIL"></td>
+      <td>W.O No (Job No)</td><td><input type="text" placeholder="Job No"></td>
+    </tr>
+    <tr>
+      <td>Type of Job</td><td><input type="text" placeholder="WEP LPE"></td>
+      <td>QAP Stage</td><td><input type="text" placeholder="4.1"></td>
+    </tr>
+    <tr>
+      <td>Project</td><td colspan="3"><input type="text" placeholder="KKNPP UNIT 5 & 6"></td>
+    </tr>
+    <tr>
+      <td>WPS No/PQR No.</td><td><input type="text" placeholder="NA"></td>
+      <td>Acceptance Standard</td><td><input type="text" placeholder="ASME Section III NCD"></td>
+    </tr>
+    <tr>
+      <td>Material</td><td><input type="text" placeholder="SA 240/182F Gr.304L"></td>
+      <td>Surface Condition</td><td><input type="text" placeholder="Smooth"></td>
+    </tr>
+    <tr>
+      <td>Surface Temp.</td><td><input type="text" placeholder="<50°C"></td>
+      <td>Extent of Examination</td><td><input type="text" placeholder="100% Bevel Area"></td>
+    </tr>
+    <tr>
+      <td>Stage of Examination</td><td><input type="text" placeholder="Type here"></td>
+      <td colspan="2"></td>
+    </tr>
+  </table>
+
+  <!-- Consumables Table -->
+  <table>
+    <tr>
+      <th colspan="2">Penetrant (Visible)</th>
+      <th colspan="2">Cleaner</th>
+      <th colspan="2">Developer</th>
+    </tr>
+    <tr>
+      <td>Brand Name</td><td><input type="text" placeholder="Type here"></td>
+      <td>Brand Name</td><td><input type="text" placeholder="Type here"></td>
+      <td>Brand Name</td><td><input type="text" placeholder="Type here"></td>
+    </tr>
+    <tr>
+      <td>Batch No./ Exp. Date</td><td><input type="text" placeholder="Type here"></td>
+      <td>Batch No./ Exp. Date</td><td><input type="text" placeholder="Type here"></td>
+      <td>Batch No./ Exp. Date</td><td><input type="text" placeholder="Type here"></td>
+    </tr>
+  </table>
+
+  <!-- Application Table -->
+  <table>
+    <tr>
+      <th colspan="2">Penetrant Application</th>
+      <th colspan="2">Lighting Equipment Used</th>
+      <th colspan="2">Developer Application</th>
+    </tr>
+    <tr>
+      <td>Method</td><td><input type="text" placeholder="SPRAY TYPE"></td>
+      <td rowspan="2" colspan="2"><input type="text" placeholder="100W Hand Bulb at 8 inch"></td>
+      <td>Method</td><td><input type="text" placeholder="SPRAY TYPE"></td>
+    </tr>
+    <tr>
+      <td>Dwell Time</td><td><input type="text" placeholder="10 mins"></td>
+      <td>Developing Time</td><td><input type="text" placeholder="20 mins"></td>
+    </tr>
+  </table>
+
+  <!-- Result Table -->
+  <table id="penetrant-result-table">
+    <thead>
+      <tr>
+        <th>Sl. No.</th>
+        <th colspan="2">Details of Item / Component Examined</th>
+        <th colspan="2">Interpretation</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td colspan="2"><input type="text" placeholder="Component Details"></td>
+        <td><input type="text" placeholder="Type"></td>
+        <td><input type="text" placeholder="Dimension"></td>
+        <td><input type="text" placeholder="Result"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Notes -->
+  <h3>Notes:</h3>
+  <textarea rows="4" placeholder="Add your notes here..."></textarea>
+
+  <!-- Footer Signature -->
+  <table>
+    <tr>
+      <td>Performed By:</td><td><input type="text" placeholder="Name / Signature / Date"></td>
+      <td>Reviewed By:</td><td><input type="text" placeholder="Name / Signature / Date"></td>
+      <td>AI / Customer:</td><td><input type="text" placeholder="Name / Signature / Date"></td>
+    </tr>
+  </table>
+
+  <!-- Buttons -->
+  <div class="center">
+    <button class="btn" type="button" onclick="addRow()">➕ Add Row</button>
+    <button class="btn" type="button" id="btnSave">✅ Save to Server</button>
+    <button class="btn" type="button" onclick="window.print()">🖨️ Print / Save</button>
+  </div>
+
+  <!-- Script -->
+  <script>
+    function addRow() {
+      const tbody = document.getElementById('penetrant-result-table').getElementsByTagName('tbody')[0];
+      const rowCount = tbody.rows.length + 1;
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${rowCount}</td>
+        <td colspan="2"><input type="text" placeholder="Component Details"></td>
+        <td><input type="text" placeholder="Type"></td>
+        <td><input type="text" placeholder="Dimension"></td>
+        <td><input type="text" placeholder="Result"></td>
+      `;
+      tbody.appendChild(row);
+    }
+  </script>
+
+</body>
+</html>

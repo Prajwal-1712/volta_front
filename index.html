@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Volta Engineering Designs (VED) Private Limited</title>
+  <style>
+    body {
+      background: #000;
+      font-family: "Segoe UI", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      color: #FFD700; /* Golden text */
+      font-weight: bold;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at center, rgba(255, 215, 0, 0.05) 0%, transparent 80%);
+      animation: pulse 4s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.3; }
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: fadeSlide 1s forwards;
+    }
+
+    p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeSlide 1s forwards;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes fadeSlide {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+
+    .button-link {
+      display: inline-block;
+      background: #FFD700; /* Golden button */
+      color: #000; /* Black text */
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 18px;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+      opacity: 0;
+      animation: fadeSlide 1s forwards;
+      animation-delay: 1s;
+    }
+
+    .button-link:hover, .admin-button:hover {
+      background: #e6c200; /* Darker gold */
+      color: #fff;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 25px rgba(255, 215, 0, 0.6);
+    }
+
+    .admin-button{
+      display: inline-block;
+      background: #FFD700;
+      color: #000;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 18px;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+      opacity: 0;
+      animation: fadeSlide 1s forwards;
+      animation-delay: 1s;
+      position: relative;
+      top: -157px;
+      left: 486px;
+  }
+
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="admin.html" class="admin-button">Admin</a>
+  </nav>
+  <div class="star"><img src="logo.jpg" alt="comapny-logo" height="100px" width="200px"></div>
+  <h1>Volta Engineering Designs (VED) Private Limited</h1>
+  <p>Click below to learn about our company.</p>
+  <a href="description.html" class="button-link" >Go to Company Description</a>
+</body>
+</html>

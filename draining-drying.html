@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="common.js"></script>
+  <title>Draining & Drying Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f9f9f9;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      text-transform: uppercase;
+      color: #007BFF;
+      margin-bottom: 5px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    .header-row input {
+      background: #fff9c4;
+      border: 1px solid #ccc;
+      padding: 2px 5px;
+      width: 150px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    th, td {
+      border: 1px solid #000;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 6px;
+      box-sizing: border-box;
+      background: #fff9c4;
+      border: 1px solid #ccc;
+    }
+    textarea {
+      resize: vertical;
+    }
+    .btn {
+      display: inline-block;
+      background: #007BFF;
+      color: #fff;
+      padding: 10px 20px;
+      text-decoration: none;
+      border: none;
+      border-radius: 4px;
+      margin: 10px 5px 0 0;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #0056b3;
+    }
+    .footer td {
+      height: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Volta Designs Engineering (VED) Private Limited</h1>
+  <h2>Draining & Drying Report</h2>
+
+  <form>
+    <div class="header-row">
+      <div>Report No.: <input type="text" name="report_no" /></div>
+      <div>Date: <input type="date" name="date" /></div>
+    </div>
+
+    <!-- Top Info -->
+    <table>
+      <tr>
+        <td>Client:</td>
+        <td><input type="text" name="client" /></td>
+        <td>QA Reference No:</td>
+        <td><input type="text" name="qa_ref" /></td>
+      </tr>
+      <tr>
+        <td>PO Ref:</td>
+        <td><input type="text" name="po_ref" /></td>
+        <td>Project:</td>
+        <td><input type="text" name="project" /></td>
+      </tr>
+      <tr>
+        <td>QAP:</td>
+        <td><input type="text" name="qap" /></td>
+        <td>QAP Stage No:</td>
+        <td><input type="text" name="qap_stage" /></td>
+      </tr>
+      <tr>
+        <td>Drawing No.:</td>
+        <td><input type="text" name="drawing_no" /></td>
+        <td>Job No.:</td>
+        <td><input type="text" name="job_no" /></td>
+      </tr>
+      <tr>
+        <td>Description:</td>
+        <td><input type="text" name="description" /></td>
+        <td>Inspection Stage:</td>
+        <td><input type="text" name="inspection_stage" /></td>
+      </tr>
+      <tr>
+        <td>Procedure No.:</td>
+        <td colspan="3"><input type="text" name="procedure_no" /></td>
+      </tr>
+    </table>
+
+    <!-- Main Table -->
+    <table id="draining-table">
+      <thead>
+        <tr>
+          <th>Sl. No.</th>
+          <th>Description</th>
+          <th>Part</th>
+          <th>Qty</th>
+          <th>Detail of Inspection</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><input type="text" name="desc1" /></td>
+          <td><input type="text" name="part1" /></td>
+          <td><input type="text" name="qty1" /></td>
+          <td><input type="text" name="inspection1" /></td>
+          <td><input type="text" name="remarks1" /></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Visual Examination Note -->
+    <table>
+      <tr>
+        <td>Visual Examination:</td>
+      </tr>
+      <tr>
+        <td><textarea name="visual_exam" rows="4">Type here</textarea></td>
+      </tr>
+    </table>
+
+    <!-- Buttons -->
+    <button class="btn" type="button" onclick="addRow()">➕ Add Row</button>
+    <button class="btn" type="button" id="btnSave">✅ Save to Server</button>
+    <button class="btn" type="button" onclick="window.print()">🖨️ Print / Save</button>
+
+    <!-- Footer -->
+    <h3>Approval</h3>
+    <table class="footer">
+      <tr>
+        <td>Inspected By<br>(Name, Sign & Date)</td>
+        <td>Reviewed By<br>(Name, Sign & Date)</td>
+        <td>NPCIL</td>
+      </tr>
+      <tr>
+        <td><textarea name="inspected_by" rows="3"></textarea></td>
+        <td><textarea name="reviewed_by" rows="3"></textarea></td>
+        <td><textarea name="npcil" rows="3"></textarea></td>
+      </tr>
+    </table>
+  </form>
+
+  <script>
+    function addRow() {
+      const tbody = document.querySelector('#draining-table tbody');
+      const rowCount = tbody.rows.length + 1;
+      const newRow = document.createElement('tr');
+      newRow.innerHTML = `
+        <td>${rowCount}</td>
+        <td><input type="text" name="desc${rowCount}" /></td>
+        <td><input type="text" name="part${rowCount}" /></td>
+        <td><input type="text" name="qty${rowCount}" /></td>
+        <td><input type="text" name="inspection${rowCount}" /></td>
+        <td><input type="text" name="remarks${rowCount}" /></td>
+      `;
+      tbody.appendChild(newRow);
+    }
+  </script>
+
+</body>
+</html>

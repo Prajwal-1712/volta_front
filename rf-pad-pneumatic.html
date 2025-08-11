@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RF PAD Pneumatic Test Report</title>
+  <style>
+    :root {
+      --primary: #007BFF;
+      --light-bg: #f9f9f9;
+      --highlight: #fff9c4;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 40px;
+      background: var(--light-bg);
+      color: #333;
+    }
+
+    h1, h2 {
+      text-align: center;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: var(--primary);
+      font-size: 22px;
+    }
+
+    h2 {
+      font-size: 18px;
+      color: #444;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      background: #fff;
+    }
+
+    th, td {
+      border: 1px solid #000;
+      padding: 8px;
+      font-size: 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    input {
+      width: 98%;
+      padding: 4px;
+      font-size: 14px;
+      background: var(--highlight);
+      border: none;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      margin: 10px 5px 30px 0;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    .header-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .header-grid div {
+      margin: 5px;
+      font-size: 14px;
+    }
+
+    .header-grid input {
+      font-weight: bold;
+    }
+
+    @media print {
+      .btn, button {
+        display: none !important;
+      }
+
+      input {
+        border: none !important;
+        background: none !important;
+        color: #000;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        margin: 20px;
+      }
+
+      table, th, td {
+        font-size: 13px;
+      }
+
+      .btn {
+        font-size: 13px;
+        padding: 8px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Volta Designs Engineering (VED) Private Limited</h1>
+  <h2>RF PAD Pneumatic Test Report</h2>
+
+  <div class="header-grid">
+    <div>Report No.: <input type="text" placeholder="Type here"></div>
+    <div>Date: <input type="text" placeholder="dd-mm-yyyy"></div>
+  </div>
+
+  <!-- Basic Info -->
+  <table>
+    <tr><td>Client:</td><td><input type="text" placeholder="Type here"></td><td>QA Reference No:</td><td><input type="text" placeholder="Type here"></td></tr>
+    <tr><td>PO Ref:</td><td><input type="text" placeholder="Type here"></td><td>Project:</td><td><input type="text" placeholder="Type here"></td></tr>
+    <tr><td>QAP:</td><td><input type="text" placeholder="Type here"></td><td>QAP Stage No:</td><td><input type="text" placeholder="Type here"></td></tr>
+    <tr><td>Drawing No.:</td><td><input type="text" placeholder="Type here"></td><td>Job No.:</td><td><input type="text" placeholder="Type here"></td></tr>
+    <tr><td>Description:</td><td><input type="text" placeholder="Type here"></td><td>Inspection Stage:</td><td><input type="text" placeholder="Type here"></td></tr>
+  </table>
+
+  <!-- Pneumatic Table -->
+  <table id="pneumatic-table">
+    <thead>
+      <tr>
+        <th>Sr No.</th>
+        <th>Details</th>
+        <th>Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td> Test Pressure</td><td><input type="text" placeholder="Type here"></td></tr>
+      <tr><td>3</td><td>Medium</td><td><input type="text" placeholder="Type here"></td></tr>
+      <tr><td>4</td><td>Duration</td><td><input type="text" placeholder="Type here"></td></tr>
+      <tr><td>2</td><td>Test Temperature</td><td><input type="text" placeholder="Type here"></td></tr>
+      <tr><td>5</td><td>Result</td><td><input type="text" placeholder="Type here"></td></tr>
+      <tr><td colspan="3"><strong>Pressure Gauge used:</strong></td></tr>
+      <tr><td>6</td><td>Pressure Gauge Range</td><td><input type="text" placeholder="Type here"></td></tr>
+      <tr><td>7</td><td>Identification</td><td><input type="text" placeholder="Type here"></td></tr>
+      <tr><td>8</td><td>Calibration Cert. No.</td><td><input type="text" placeholder="Type here"></td></tr>
+      <tr><td>9</td><td>Due Date</td><td><input type="text" placeholder="Type here"></td></tr>
+    </tbody>
+  </table>
+
+  <!-- Buttons -->
+  <div>
+    <button class="btn" type="button" onclick="addRow()">➕ Add Row</button>
+    <button class="btn" type="button" id="btnSave">✅ Save to Server</button>
+    <button class="btn" type="button" onclick="window.print()">🖨️ Print / Save</button>
+  </div>
+
+  <!-- Footer Signatures -->
+  <h3>Approval</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Test Performed By</th>
+        <th>Witnessed By</th>
+        <th>NPCIL</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input type="text" placeholder="SIGNATURE - Type here"></td>
+        <td><input type="text" placeholder="SIGNATURE - Type here"></td>
+        <td><input type="text" placeholder="SIGNATURE - Type here"></td>
+      </tr>
+      <tr>
+        <td><input type="text" placeholder="NAME - Type here"></td>
+        <td><input type="text" placeholder="NAME - Type here"></td>
+        <td><input type="text" placeholder="NAME - Type here"></td>
+      </tr>
+      <tr>
+        <td><input type="text" placeholder="DATE - dd-mm-yyyy"></td>
+        <td><input type="text" placeholder="DATE - dd-mm-yyyy"></td>
+        <td><input type="text" placeholder="DATE - dd-mm-yyyy"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    function addRow() {
+      const table = document.getElementById('pneumatic-table').getElementsByTagName('tbody')[0];
+      const rowCount = table.rows.length + 1;
+      const newRow = table.insertRow();
+      const cell1 = newRow.insertCell();
+      const cell2 = newRow.insertCell();
+      const cell3 = newRow.insertCell();
+      cell1.textContent = rowCount;
+      cell2.innerHTML = '<input type="text" placeholder="Enter Detail">';
+      cell3.innerHTML = '<input type="text" placeholder="Enter Value">';
+    }
+  </script>
+
+</body>
+</html>

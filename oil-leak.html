@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="common.js"></script>
+  <title>Penetrating Oil Leak Test Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    h1, h2 {
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      color: #007BFF;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      background: #fff;
+    }
+
+    th, td {
+      border: 1px solid #000;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    input, textarea {
+      width: 98%;
+      padding: 5px;
+      font-size: 14px;
+      background: #fff9c4;
+      border: none;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #007BFF;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 4px;
+      margin: 10px 5px 0 0;
+      cursor: pointer;
+      border: none;
+      font-size: 14px;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    .footer td {
+      height: 60px;
+    }
+
+    @media print {
+      .btn {
+        display: none;
+      }
+
+      input, textarea {
+        border: none;
+        background: none;
+        color: #000;
+        font-weight: bold;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Volta Designs Engineering (VED) Private Limited</h1>
+  <h2>Penetrating Oil Leak Test Report</h2>
+
+  <!-- Header Info -->
+  <table>
+    <tr><td>Client:</td><td><input type="text" placeholder="Type here"></td><td>QA Reference No:</td><td><input type="text" placeholder="Type here"></td></tr>
+    <tr><td>PO Ref:</td><td><input type="text" placeholder="Type here"></td><td>Project:</td><td><input type="text" placeholder="Type here"></td></tr>
+    <tr><td>QAP:</td><td><input type="text" placeholder="Type here"></td><td>QAP Stage No:</td><td><input type="text" placeholder="Type here"></td></tr>
+    <tr><td>Drawing No.:</td><td><input type="text" placeholder="Type here"></td><td>Equipment No:</td><td><input type="text" placeholder="Type here"></td></tr>
+    <tr><td>Description:</td><td><input type="text" placeholder="Type here"></td><td>Reference Document No:</td><td><input type="text" placeholder="Type here"></td></tr>
+    <tr><td>Inspection Stage:</td><td colspan="3"><input type="text" placeholder="Type here"></td></tr>
+  </table>
+
+  <!-- Main Test Table -->
+  <table id="oil-leak-table">
+    <thead>
+      <tr>
+        <th>Sr No.</th>
+        <th>Area of Testing</th>
+        <th>Testing Stage</th>
+        <th>Wet Chalk Solution Applied On</th>
+        <th>Penetrant Oil Used</th>
+        <th>Penetrant Oil Applied On</th>
+        <th>Penetrant Holding Time</th>
+        <th>Name of Operator</th>
+        <th>Test Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input type="text" placeholder="1"></td>
+        <td><input type="text" placeholder="Type here"></td>
+        <td><input type="text" placeholder="Type here"></td>
+        <td><input type="text" placeholder="Type here"></td>
+        <td><input type="text" placeholder="Type here"></td>
+        <td><input type="text" placeholder="Type here"></td>
+        <td><input type="text" placeholder="Type here"></td>
+        <td><input type="text" placeholder="Type here"></td>
+        <td><input type="text" placeholder="Type here"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Additional Details -->
+  <table>
+    <tr><td>Start Time:</td><td><input type="text" placeholder="Type here"></td></tr>
+    <tr><td>End Time:</td><td><input type="text" placeholder="Type here"></td></tr>
+    <tr><td>Post Cleaning:</td><td><input type="text" placeholder="Type here"></td></tr>
+  </table>
+
+  <!-- Buttons -->
+  <button class="btn" onclick="addRow()">➕ Add Row</button>
+  <button class="btn" id="btnSave">✅ Save to Server</button>
+  <button class="btn" onclick="window.print()">🖨️ Print / Save</button>
+
+  <!-- Footer -->
+  <h3>Approval</h3>
+  <table class="footer" width="100%">
+    <tr>
+      <td><input type="text" placeholder="Test Performed By"></td>
+      <td><input type="text" placeholder="Reviewed By"></td>
+      <td><input type="text" placeholder="NPCIL"></td>
+    </tr>
+    <tr>
+      <td><input type="text" placeholder="SIGNATURE"></td>
+      <td><input type="text" placeholder="SIGNATURE"></td>
+      <td><input type="text" placeholder="SIGNATURE"></td>
+    </tr>
+    <tr>
+      <td><input type="text" placeholder="NAME"></td>
+      <td><input type="text" placeholder="NAME"></td>
+      <td><input type="text" placeholder="NAME"></td>
+    </tr>
+    <tr>
+      <td><input type="text" placeholder="DATE"></td>
+      <td><input type="text" placeholder="DATE"></td>
+      <td><input type="text" placeholder="DATE"></td>
+    </tr>
+  </table>
+
+  <!-- Script to Add Rows -->
+  <script>
+    function addRow() {
+      const table = document.getElementById('oil-leak-table').getElementsByTagName('tbody')[0];
+      const newRow = table.insertRow();
+      const placeholders = [
+        "Sr No.", "Area of Testing", "Testing Stage", "Wet Chalk Applied On", "Oil Used",
+        "Oil Applied On", "Holding Time", "Operator", "Result"
+      ];
+      for (let i = 0; i < placeholders.length; i++) {
+        const cell = newRow.insertCell();
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.placeholder = placeholders[i];
+        cell.appendChild(input);
+      }
+    }
+  </script>
+
+</body>
+</html>
